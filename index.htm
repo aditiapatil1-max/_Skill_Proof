@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillProof | Deep Talent Verification</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030712;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.4);
+            --accent: #22d3ee;
+            --text-muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-snap-type: y proximity; /* Smooth snapping feel */
+            overflow-x: hidden;
+        }
+
+        /* SCROLL SNAP SECTIONS */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 5%;
+            position: relative;
+            scroll-snap-align: start;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 968px) {
+            .container { grid-template-columns: 1fr; text-align: center; }
+            .visual { order: -1; }
+        }
+
+        /* TYPOGRAPHY */
+        h1 { font-size: clamp(3rem, 8vw, 5rem); line-height: 1.1; margin-bottom: 20px; font-weight: 800; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 24px; line-height: 1.2; }
+        p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.7; }
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* VISUAL ELEMENTS */
+        .visual {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border);
+        }
+
+        .visual img {
+            width: 100%;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+        }
+
+        section:hover .visual img { transform: scale(1.05); }
+
+        /* BUTTONS */
+        .btn {
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: white;
+        }
+
+        /* GLASS CARD OVERLAY */
+        .glass-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            padding: 15px 25px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        /* NAVIGATION DOTS */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            background: var(--border);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active { background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+    </style>
+</head>
+<body>
+
+    <div class="nav-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <section id="hero">
+        <div class="container">
+            <div class="content">
+                <h1 class="gradient-text">Resumes Lie.<br>Data Doesn't.</h1>
+                <p>Welcome to SkillProof. The world’s first AI-powered behavioral assessment platform that transforms intangible soft skills into verified, hireable data.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#" class="btn btn-primary">Start Assessment</a>
+                    <a href="#" class="btn btn-outline">Watch Demo</a>
+                </div>
+            </div>
+            <div class="visual">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000" alt="Tech Background">
+                <div class="glass-tag">AI-Analysis Engine v4.0</div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: radial-gradient(circle at left, #1e1b4b 0%, transparent 40%);">
+        <div class="container">
+            <div class="visual">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=1000" alt="Team Meeting">
+            </div>
+            <div class="content">
+                <h2 class="gradient-text">The "Job-Ready" Illusion</h2>
+                <p>Degrees prove you can study. They don't prove you can lead, communicate, or handle a crisis under pressure. Companies are losing billions on bad hires because they can't "see" soft skills.</p>
+                <div style="border-left: 3px solid var(--primary); padding-left: 20px;">
+                    <h3 style="color: var(--accent);">87%</h3>
+                    <p>of employers struggle to find candidates with the right emotional intelligence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="content">
+                <h2 class="gradient-text">Cognitive Simulations</h2>
+                <p>Our platform doesn't use multiple-choice questions. It uses **Live Scenario Simulations**. We put you in the driver’s seat of a high-growth startup or a technical crisis.</p>
+                <ul style="list-style: none; color: var(--text-muted);">
+                    <li style="margin-bottom: 15px;">🚀 <strong>Interactive Branching:</strong> Every choice you make changes the outcome.</li>
+                    <li style="margin-bottom: 15px;">🧠 <strong>Behavioral Tracking:</strong> We track response time, tone, and logic flow.</li>
+                    <li style="margin-bottom: 15px;">📊 <strong>Bias-Free:</strong> Our AI ignores your name or photo—it only sees your talent.</li>
+                </ul>
+            </div>
+            <div class="visual">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1000" alt="Modern Workplace">
+                <div class="glass-tag">Real-time Decision Mapping</div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: radial-gradient(circle at right, #164e63 0%, transparent 40%);">
+        <div class="container">
+            <div class="visual">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000" alt="Data Analytics">
+            </div>
+            <div class="content">
+                <h2 class="gradient-text">Your Verified Proof-Score</h2>
+                <p>After your assessment, you receive a dynamic "Proof Profile." This isn't just a certificate—it's a deep-dive analysis of your professional DNA.</p>
+                <div style="background: var(--glass); padding: 25px; border-radius: 20px; border: 1px solid var(--border);">
+                    <h4 style="margin-bottom: 10px; color: var(--accent);">Skill Metrics Verified:</h4>
+                    <p style="font-size: 0.9rem;">Adaptive Leadership • Crisis Resolution • Semantic Communication • Strategic Prioritization</p>
+                    <button class="btn btn-outline" style="width: 100%;">View Sample Profile</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="text-align: center;">
+        <div style="max-width: 800px;">
+            <h1 class="gradient-text">Ready to Change Your Career Trajectory?</h1>
+            <p>Join the next generation of professionals who don't just say they're good—they prove it.</p>
+            <a href="#" class="btn btn-primary" style="font-size: 1.2rem; padding: 20px 50px;">Join the Waitlist</a>
+        </div>
+    </section>
+
+    <script>
+        // Simple dot navigation logic
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+                // Normally you'd match IDs, but for this demo, we'll just track index
+            });
+        });
+    </script>
+</body>
+</html>
